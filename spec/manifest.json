@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "documents": {
+    "jam-day/overview": {
+      "path": "index.md",
+      "role": "overview",
+      "normative_dependencies": [],
+      "assets": [],
+      "visibility": "public"
+    },
+    "jam-day/calendar-links": {
+      "path": "features/calendar-links/index.md",
+      "role": "feature",
+      "normative_dependencies": [],
+      "assets": [],
+      "visibility": "public"
+    }
+  },
+  "features": {
+    "calendar-links": {
+      "root": "jam-day/calendar-links"
+    }
+  },
+  "assets": {}
+}

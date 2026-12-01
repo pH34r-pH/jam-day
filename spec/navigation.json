@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "label": "Overview",
+      "document": "jam-day/overview"
+    },
+    {
+      "label": "Calendar links",
+      "document": "jam-day/calendar-links"
+    }
+  ]
+}

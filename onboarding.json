@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "kind": "brownfield-onboarding-record",
+  "repository": "pH34r-pH/jam-day",
+  "baseline_revision": "69603f0c3fe3684d7e37855e7dc5aded50eaf171",
+  "areas": [
+    {
+      "feature_id": "calendar-links",
+      "paths": [
+        "site/calendar.js"
+      ]
+    }
+  ],
+  "requirements": {
+    "calendar-links#CL-FR-001": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-FR-002": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-FR-003": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-FR-004": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-FR-005": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-FR-006": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-FR-007": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-FR-008": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-SC-001": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "build/calendar-links/tests.md"
+        }
+      ]
+    }
+  },
+  "known_defects": [],
+  "oracle": [
+    {
+      "case": "CL-001",
+      "requirements": [
+        "calendar-links#CL-FR-001",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::the closed public event and both calendar links agree on the Pacific-time interval"
+    },
+    {
+      "case": "CL-002",
+      "requirements": [
+        "calendar-links#CL-FR-002",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::calendar revisions keep UID and distinguish the repeated local DST hour"
+    },
+    {
+      "case": "CL-003",
+      "requirements": [
+        "calendar-links#CL-FR-003",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::calendar revisions keep UID and distinguish the repeated local DST hour"
+    },
+    {
+      "case": "CL-004",
+      "requirements": [
+        "calendar-links#CL-FR-004",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::the closed public event and both calendar links agree on the Pacific-time interval"
+    },
+    {
+      "case": "CL-005",
+      "requirements": [
+        "calendar-links#CL-FR-005",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::the closed public event and both calendar links agree on the Pacific-time interval (+1 more)"
+    },
+    {
+      "case": "CL-006",
+      "requirements": [
+        "calendar-links#CL-FR-006",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::calendar text is escaped and folded without breaking UTF-8"
+    },
+    {
+      "case": "CL-007",
+      "requirements": [
+        "calendar-links#CL-FR-007",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::calendar text is escaped and folded without breaking UTF-8"
+    },
+    {
+      "case": "CL-008",
+      "requirements": [
+        "calendar-links#CL-FR-008",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::calendar revisions keep UID and distinguish the repeated local DST hour"
+    }
+  ],
+  "acceptance": {
+    "state": "candidate"
+  },
+  "initial_gaps": [],
+  "spec_kit_layout": null
+}

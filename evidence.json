@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "kind": "requirement-evidence",
+  "revision": "69603f0c3fe3684d7e37855e7dc5aded50eaf171",
+  "features": [
+    "calendar-links"
+  ],
+  "cases": {
+    "CL-001": {
+      "requirements": [
+        "calendar-links#CL-FR-001",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "CL-002": {
+      "requirements": [
+        "calendar-links#CL-FR-002",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "CL-003": {
+      "requirements": [
+        "calendar-links#CL-FR-003",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "CL-004": {
+      "requirements": [
+        "calendar-links#CL-FR-004",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "CL-005": {
+      "requirements": [
+        "calendar-links#CL-FR-005",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "CL-006": {
+      "requirements": [
+        "calendar-links#CL-FR-006",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "CL-007": {
+      "requirements": [
+        "calendar-links#CL-FR-007",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "CL-008": {
+      "requirements": [
+        "calendar-links#CL-FR-008",
+        "calendar-links#CL-SC-001"
+      ]
+    }
+  },
+  "tasks": {},
+  "results": null
+}
