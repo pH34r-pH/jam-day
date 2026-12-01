@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "kind": "brownfield-onboarding-record",
+  "repository": "pH34r-pH/jam-day",
+  "baseline_revision": "8adec8d946a7ea859459ab1d8655caf54c811cbe",
+  "areas": [
+    {
+      "feature_id": "calendar-links",
+      "paths": [
+        "site/calendar.js"
+      ]
+    },
+    {
+      "feature_id": "rsvp-browser",
+      "paths": [
+        "site/app.js",
+        "site/admin/admin.js"
+      ]
+    }
+  ],
+  "requirements": {
+    "calendar-links#CL-FR-001": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-FR-002": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-FR-003": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-FR-004": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-FR-005": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-FR-006": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-FR-007": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-FR-008": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "README.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/calendar.js"
+        }
+      ]
+    },
+    "calendar-links#CL-SC-001": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "build/calendar-links/tests.md"
+        }
+      ]
+    },
+    "rsvp-browser#RB-FR-001": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "docs/rsvp-api.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/app.js"
+        }
+      ]
+    },
+    "rsvp-browser#RB-FR-002": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "docs/rsvp-api.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/app.js"
+        }
+      ]
+    },
+    "rsvp-browser#RB-FR-003": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "docs/rsvp-api.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/app.js"
+        }
+      ]
+    },
+    "rsvp-browser#RB-FR-004": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "docs/rsvp-api.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/app.js"
+        }
+      ]
+    },
+    "rsvp-browser#RB-FR-005": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "docs/rsvp-api.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/admin/admin.js"
+        }
+      ]
+    },
+    "rsvp-browser#RB-FR-006": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "docs/rsvp-api.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/admin/admin.js"
+        }
+      ]
+    },
+    "rsvp-browser#RB-FR-007": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "docs/rsvp-api.md"
+        },
+        {
+          "kind": "code",
+          "reference": "site/admin/admin.js"
+        }
+      ]
+    },
+    "rsvp-browser#RB-SC-001": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "build/rsvp-browser/tests.md"
+        }
+      ]
+    }
+  },
+  "known_defects": [],
+  "oracle": [
+    {
+      "case": "CL-001",
+      "requirements": [
+        "calendar-links#CL-FR-001",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::the closed public event and both calendar links agree on the Pacific-time interval"
+    },
+    {
+      "case": "CL-002",
+      "requirements": [
+        "calendar-links#CL-FR-002",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::calendar revisions keep UID and distinguish the repeated local DST hour"
+    },
+    {
+      "case": "CL-003",
+      "requirements": [
+        "calendar-links#CL-FR-003",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::calendar revisions keep UID and distinguish the repeated local DST hour"
+    },
+    {
+      "case": "CL-004",
+      "requirements": [
+        "calendar-links#CL-FR-004",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::the closed public event and both calendar links agree on the Pacific-time interval"
+    },
+    {
+      "case": "CL-005",
+      "requirements": [
+        "calendar-links#CL-FR-005",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::the closed public event and both calendar links agree on the Pacific-time interval (+1 more)"
+    },
+    {
+      "case": "CL-006",
+      "requirements": [
+        "calendar-links#CL-FR-006",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::calendar text is escaped and folded without breaking UTF-8"
+    },
+    {
+      "case": "CL-007",
+      "requirements": [
+        "calendar-links#CL-FR-007",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::calendar text is escaped and folded without breaking UTF-8"
+    },
+    {
+      "case": "CL-008",
+      "requirements": [
+        "calendar-links#CL-FR-008",
+        "calendar-links#CL-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::calendar revisions keep UID and distinguish the repeated local DST hour"
+    },
+    {
+      "case": "RB-001",
+      "requirements": [
+        "rsvp-browser#RB-FR-001",
+        "rsvp-browser#RB-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "RB-002",
+      "requirements": [
+        "rsvp-browser#RB-FR-002",
+        "rsvp-browser#RB-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::browser RSVP suppresses concurrent duplicates and reveals links only after success"
+    },
+    {
+      "case": "RB-003",
+      "requirements": [
+        "rsvp-browser#RB-FR-003",
+        "rsvp-browser#RB-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::browser RSVP suppresses concurrent duplicates and reveals links only after success"
+    },
+    {
+      "case": "RB-004",
+      "requirements": [
+        "rsvp-browser#RB-FR-004",
+        "rsvp-browser#RB-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_calendar.mjs::browser RSVP suppresses concurrent duplicates and reveals links only after success"
+    },
+    {
+      "case": "RB-005",
+      "requirements": [
+        "rsvp-browser#RB-FR-005",
+        "rsvp-browser#RB-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_admin_browser.mjs::organizer browser keeps attendee data hidden for 401 and 403"
+    },
+    {
+      "case": "RB-006",
+      "requirements": [
+        "rsvp-browser#RB-FR-006",
+        "rsvp-browser#RB-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_admin_browser.mjs::organizer browser validates the whole list before rendering rows and totals"
+    },
+    {
+      "case": "RB-007",
+      "requirements": [
+        "rsvp-browser#RB-FR-007",
+        "rsvp-browser#RB-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_admin_browser.mjs::organizer browser validates the whole list before rendering rows and totals"
+    }
+  ],
+  "acceptance": {
+    "state": "candidate"
+  },
+  "initial_gaps": [],
+  "spec_kit_layout": null
+}

@@ -15,6 +15,7 @@ receipt evidence.
 | [`docs/`](docs/AGENTS.md) | public RSVP and private-admin contracts | request/response rules and privacy boundary |
 | `.github/workflows/` | quality, visual, structural, and documentation checks | CI only; preserve existing runner/admission behavior |
 | `scripts/` | changed-path documentation/artifact guard and its regression tests | process checks only |
+| `spec/`, `build/<feature>/`, `onboarding.json` | living specification of the calendar links helper and the browser RSVP and organizer scripts, their plans and test contract, and the onboarding record; every other area is not yet mapped | [`spec/features/calendar-links/index.md`](spec/features/calendar-links/index.md), [`spec/features/rsvp-browser/index.md`](spec/features/rsvp-browser/index.md) |
 
 ## Architecture and data flow
 

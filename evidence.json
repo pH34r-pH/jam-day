@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "kind": "requirement-evidence",
+  "revision": "8adec8d946a7ea859459ab1d8655caf54c811cbe",
+  "features": [
+    "calendar-links",
+    "rsvp-browser"
+  ],
+  "cases": {
+    "CL-001": {
+      "requirements": [
+        "calendar-links#CL-FR-001",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "CL-002": {
+      "requirements": [
+        "calendar-links#CL-FR-002",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "CL-003": {
+      "requirements": [
+        "calendar-links#CL-FR-003",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "CL-004": {
+      "requirements": [
+        "calendar-links#CL-FR-004",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "CL-005": {
+      "requirements": [
+        "calendar-links#CL-FR-005",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "CL-006": {
+      "requirements": [
+        "calendar-links#CL-FR-006",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "CL-007": {
+      "requirements": [
+        "calendar-links#CL-FR-007",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "CL-008": {
+      "requirements": [
+        "calendar-links#CL-FR-008",
+        "calendar-links#CL-SC-001"
+      ]
+    },
+    "RB-001": {
+      "requirements": [
+        "rsvp-browser#RB-FR-001",
+        "rsvp-browser#RB-SC-001"
+      ]
+    },
+    "RB-002": {
+      "requirements": [
+        "rsvp-browser#RB-FR-002",
+        "rsvp-browser#RB-SC-001"
+      ]
+    },
+    "RB-003": {
+      "requirements": [
+        "rsvp-browser#RB-FR-003",
+        "rsvp-browser#RB-SC-001"
+      ]
+    },
+    "RB-004": {
+      "requirements": [
+        "rsvp-browser#RB-FR-004",
+        "rsvp-browser#RB-SC-001"
+      ]
+    },
+    "RB-005": {
+      "requirements": [
+        "rsvp-browser#RB-FR-005",
+        "rsvp-browser#RB-SC-001"
+      ]
+    },
+    "RB-006": {
+      "requirements": [
+        "rsvp-browser#RB-FR-006",
+        "rsvp-browser#RB-SC-001"
+      ]
+    },
+    "RB-007": {
+      "requirements": [
+        "rsvp-browser#RB-FR-007",
+        "rsvp-browser#RB-SC-001"
+      ]
+    }
+  },
+  "tasks": {},
+  "results": null
+}
