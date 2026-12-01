@@ -1,9 +1,10 @@
 {
   "schema_version": 1,
   "kind": "requirement-evidence",
-  "revision": "69603f0c3fe3684d7e37855e7dc5aded50eaf171",
+  "revision": "8adec8d946a7ea859459ab1d8655caf54c811cbe",
   "features": [
-    "calendar-links"
+    "calendar-links",
+    "rsvp-browser"
   ],
   "cases": {
     "CL-001": {
@@ -52,6 +53,48 @@
       "requirements": [
         "calendar-links#CL-FR-008",
         "calendar-links#CL-SC-001"
+      ]
+    },
+    "RB-001": {
+      "requirements": [
+        "rsvp-browser#RB-FR-001",
+        "rsvp-browser#RB-SC-001"
+      ]
+    },
+    "RB-002": {
+      "requirements": [
+        "rsvp-browser#RB-FR-002",
+        "rsvp-browser#RB-SC-001"
+      ]
+    },
+    "RB-003": {
+      "requirements": [
+        "rsvp-browser#RB-FR-003",
+        "rsvp-browser#RB-SC-001"
+      ]
+    },
+    "RB-004": {
+      "requirements": [
+        "rsvp-browser#RB-FR-004",
+        "rsvp-browser#RB-SC-001"
+      ]
+    },
+    "RB-005": {
+      "requirements": [
+        "rsvp-browser#RB-FR-005",
+        "rsvp-browser#RB-SC-001"
+      ]
+    },
+    "RB-006": {
+      "requirements": [
+        "rsvp-browser#RB-FR-006",
+        "rsvp-browser#RB-SC-001"
+      ]
+    },
+    "RB-007": {
+      "requirements": [
+        "rsvp-browser#RB-FR-007",
+        "rsvp-browser#RB-SC-001"
       ]
     }
   },

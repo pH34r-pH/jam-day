@@ -8,6 +8,10 @@
     {
       "label": "Calendar links",
       "document": "jam-day/calendar-links"
+    },
+    {
+      "label": "Browser RSVP",
+      "document": "jam-day/rsvp-browser"
     }
   ]
 }

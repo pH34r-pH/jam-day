@@ -14,11 +14,21 @@
       "normative_dependencies": [],
       "assets": [],
       "visibility": "public"
+    },
+    "jam-day/rsvp-browser": {
+      "path": "features/rsvp-browser/index.md",
+      "role": "feature",
+      "normative_dependencies": [],
+      "assets": [],
+      "visibility": "public"
     }
   },
   "features": {
     "calendar-links": {
       "root": "jam-day/calendar-links"
+    },
+    "rsvp-browser": {
+      "root": "jam-day/rsvp-browser"
     }
   },
   "assets": {}
