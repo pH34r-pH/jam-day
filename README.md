@@ -6,6 +6,8 @@ Public source for **Jam Day III** — October 3, 2026 in Snohomish, Washington.
 
 This repository owns the public event page, RSVP client/API contract, calendar helpers, tests, and unprivileged CI. Production Azure resources, RSVP persistence, private event location, DNS, and deployment authority live in the private `pH34r-pH/long-haul-fleet` repository.
 
+[Preview the closed invitation and test both clients offline](docs/architecture-guide.md)
+
 ## Local development
 
 No build step is required.
