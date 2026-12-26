@@ -13,10 +13,11 @@ a,.button,.button span{transition:color var(--dur-fast) var(--ease-mechanical),b
 
 .hero{min-height:690px;max-height:940px;display:flex;flex-direction:column;justify-content:center;position:relative;border-bottom:var(--rail) solid var(--line);overflow:hidden}
 .edition{position:absolute;right:0;top:var(--sp-6);color:var(--grape)}
-h1{margin:var(--sp-8) 0 var(--sp-7);color:var(--grape);font-size:clamp(5.5rem,27vw,8rem);line-height:.62;letter-spacing:-.085em;font-weight:700;position:relative;z-index:1}
+.eyebrow{margin-inline-end:calc(var(--sp-12) + var(--sp-6));text-wrap:balance}
+h1{width:fit-content;margin:var(--sp-8) 0 var(--sp-7);color:var(--grape);font-size:clamp(5.5rem,27vw,8rem);line-height:.62;letter-spacing:-.085em;font-weight:700;position:relative;z-index:1}
 h1 span,h1 em{display:block}
 h1 em{font-weight:400;margin-left:.48em}
-h1 b{font:700 clamp(1.3rem,2.3vw,2rem)/1 var(--font-mono);letter-spacing:.04em;position:absolute;right:.1em;top:.15em}
+h1 b{font:700 clamp(1.3rem,2.3vw,2rem)/1 var(--font-mono);letter-spacing:.04em;position:absolute;left:100%;top:.15em}
 .hero-foot{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--sp-7);position:relative;z-index:2}
 .when{font-size:1.18rem;line-height:1.5;margin:0}
 .button{min-height:var(--touch-min);min-width:150px;border:0;background:var(--grape);color:var(--paper);padding:var(--sp-4) var(--sp-5);font:700 13px/1 var(--font-mono);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:space-between;gap:var(--sp-7)}
@@ -69,7 +70,7 @@ footer{display:flex;justify-content:space-between;gap:var(--sp-5);padding-top:va
 .hero{min-height:760px;height:92vh}
 .edition{top:var(--sp-7)}
 h1{margin-top:var(--sp-6);font-size:clamp(8rem,16vw,10rem)}
-h1 b{right:auto;left:6.2em;top:.2em}
+.eyebrow{margin-inline-end:calc(var(--sp-13) + var(--sp-10))}
 .hero-foot{flex-direction:row;align-items:flex-end}
 .hero .button{margin-top:0}
 .grapes{right:3%;top:15%;width:270px;height:330px;transform:scale(.75) rotate(-9deg)}
