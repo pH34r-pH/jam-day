@@ -17,6 +17,16 @@ class DocumentationGuardTests(unittest.TestCase):
         self.assertEqual(path_errors("A", "docs/overview.md"), [])
 
 
+    def test_specification_records_are_source_but_other_build_paths_are_not(self):
+        for allowed in ("build/calendar-links/plan.md", "build/a1/tests.md", "build/a-b-c/tasks.md"):
+            with self.subTest(allowed=allowed):
+                self.assertEqual(path_errors("A", allowed), [])
+        for rejected in ("build/calendar-links/spec.md", "build/calendar-links/plan.md.bak", "build/Upper/plan.md", "build/plan.md",
+                         "build/a/b/plan.md", "build/a_b/plan.md", "build/a/output.json", "src/build/a/plan.md", "build/a/tmp/plan.md",
+                         "build/-a/plan.md"):
+            with self.subTest(rejected=rejected):
+                self.assertTrue(path_errors("A", rejected))
+
     def test_changed_files_uses_real_git_rename_destination(self):
         with tempfile.TemporaryDirectory() as directory:
             tmp_path = Path(directory)
