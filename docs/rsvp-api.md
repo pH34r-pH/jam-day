@@ -56,8 +56,11 @@ downloadable iCalendar file use the same UTC instants. The public page's
 machine-readable times carry the Pacific offset for that date.
 
 Keep the event UID stable when revising that event. Advance the sequence
-and revision timestamp for a changed schedule. Use explicit offsets in the
-source, including across daylight-saving transitions. The download uses
+and revision timestamp for a changed schedule. Supply the start, end and
+revision as text with whole seconds and an explicit offset, including across
+daylight-saving transitions. Each must be a real calendar date with an hour
+from 00 through 23 and convert to a four-digit UTC year. Invalid timestamps
+stop link generation. The download uses
 escaped text, CRLF line endings, and UTF-8 line folding.
 [RFC 5545](https://www.rfc-editor.org/rfc/rfc5545.html)
 
