@@ -65,6 +65,18 @@ test("cl_002 timestamps carry an explicit offset and are written in UTC", () => 
   for (const value of ["2026-13-03T10:00:00Z", "2026-10-32T10:00:00Z", "2026-10-03T25:00:00Z", "2026-10-03T10:00:60Z"]) {
     assert.throws(() => calendarUrls("Invented hall", event({ startsAt: value })), RangeError, value);
   }
+  for (const field of ["startsAt", "endsAt", "revisedAt"]) {
+    for (const value of ["2025-02-29T10:00:00Z", "2024-02-30T10:00:00Z", "2024-03-01T24:00:00Z"]) {
+      const candidate = event({ startsAt: "2020-01-01T00:00:00Z", endsAt: "2030-01-01T00:00:00Z", [field]: value });
+      assert.throws(() => calendarUrls("Invented hall", candidate), RangeError, `${field} ${value}`);
+    }
+  }
+  for (const [field, value] of [["startsAt", "0000-01-01T00:00:00+01:00"], ["endsAt", "9999-12-31T23:59:59-01:00"],
+    ["revisedAt", "0000-01-01T00:00:00+01:00"], ["revisedAt", "9999-12-31T23:59:59-01:00"]]) {
+    const candidate = event({ startsAt: "0000-01-01T00:00:00Z", endsAt: "9999-12-31T23:59:59Z", [field]: value });
+    assert.throws(() => calendarUrls("Invented hall", candidate), error => error instanceof RangeError
+      && !error.message.includes("ordered interval"), `${field} ${value}`);
+  }
 });
 
 test("cl_003 the interval is ordered and the revision is a non-negative safe integer", () => {

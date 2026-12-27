@@ -53,6 +53,12 @@ async function withClient(options, body) {
 
 const ok = location => ({ ok: true, json: async () => ({ ok: true, location }) });
 
+test("the current public page is closed and does not load the guest client", async () => {
+  const html = await readFile(new URL("../site/index.html", import.meta.url), "utf8");
+  assert.match(html, /RSVPs are closed\./);
+  assert.doesNotMatch(html, /<form\b|<script[^>]+\/app\.js/);
+});
+
 test("rb_001 the form needs a name of at most 120 characters and a whole headcount from 1 to 30", async () => {
   const message = "Please add your name and a valid headcount.";
   const refused = [["", "2"], ["   ", "2"], ["x".repeat(121), "2"], ["Guest", "0"], ["Guest", "31"], ["Guest", "2.5"], ["Guest", "abc"], ["Guest", ""],
