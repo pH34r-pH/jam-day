@@ -41,6 +41,17 @@ jobs:
           mapfile -t docs < <(python3 -I scripts/check_documentation_artifacts.py --base "${{ steps.base.outputs.sha }}" --print-markdown-files)
           if ((${#docs[@]} == 0)); then exit 0; fi
           NPM_CONFIG_CACHE="$RUNNER_TEMP/npm-cache" npx --yes markdownlint-cli2@0.18.1 "${docs[@]}"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Specification layout and onboarding record
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/specified-tools"
+          "$RUNNER_TEMP/specified-tools/bin/python" -m pip install --disable-pip-version-check --no-input "specified-development-tools[authoring] @ git+https://github.com/pH34r-pH/specified-development@460e6e1a7199fc6383ade68c727a72e4a4fb8ee7"
+          "$RUNNER_TEMP/specified-tools/bin/specified-check-layout" --root .
+          "$RUNNER_TEMP/specified-tools/bin/specified-onboarding" onboarding.json --root .
       - name: Install pinned lychee
         uses: lycheeverse/lychee-action@v2.4.1
         with:

@@ -27,6 +27,8 @@ SUSPICIOUS_PARTS = {
 DISPOSABLE_SUFFIXES = {".bak", ".log", ".pyc", ".pyo", ".tmp"}
 DOC_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 ISSUE_ONLY_RE = re.compile(r"^(?:issue[-_]?)?\d+\.md$", re.IGNORECASE)
+# Living-specification records sit under build/<feature>/ and are source, not build output.
+SPECIFICATION_RECORD_RE = re.compile(r"^build/[a-z0-9]+(?:-[a-z0-9]+)*/(?:plan|tests|tasks)\.md$")
 
 
 def changed_files(root: Path, base: str) -> list[tuple[str, str]]:
@@ -66,7 +68,8 @@ def path_errors(status: str, relative: str) -> list[str]:
         return [f"{relative!r}: path contains a control character"]
     parts = Path(relative).parts
     errors: list[str] = []
-    if any(part in SUSPICIOUS_PARTS for part in parts) or Path(relative).suffix in DISPOSABLE_SUFFIXES:
+    specification_record = SPECIFICATION_RECORD_RE.fullmatch(Path(relative).as_posix()) is not None
+    if (any(part in SUSPICIOUS_PARTS for part in parts) and not specification_record) or Path(relative).suffix in DISPOSABLE_SUFFIXES:
         errors.append(f"{relative}: new temporary/build artifact is not approved")
     if status in {"A", "C", "R"} and relative.endswith(".md"):
         name = Path(relative).name
