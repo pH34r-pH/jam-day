@@ -13,10 +13,19 @@ export const jamDay = Object.freeze({
 const encoder = new TextEncoder();
 
 function utcStamp(value) {
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/.test(value)) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/.test(value)) {
     throw new RangeError("Calendar timestamps require an explicit offset.");
   }
-  return new Date(value).toISOString().replace(/[-:]|\.\d{3}/g, "");
+  // Check the written wall time before applying its offset. Date normalizes February 30 and 24:00.
+  const wallTime = value.slice(0, 19);
+  if (new Date(wallTime + "Z").toISOString().slice(0, 19) !== wallTime) {
+    throw new RangeError("Calendar timestamps require a valid date and time.");
+  }
+  const utc = new Date(value).toISOString();
+  if (!/^\d{4}-/.test(utc)) {
+    throw new RangeError("Calendar timestamps require a four-digit UTC year.");
+  }
+  return utc.replace(/[-:]|\.\d{3}/g, "");
 }
 
 function calendarText(value) {

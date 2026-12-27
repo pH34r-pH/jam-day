@@ -57,6 +57,48 @@ test("calendar revisions keep UID and distinguish the repeated local DST hour", 
     /explicit offset/);
 });
 
+for (const field of ["startsAt", "endsAt", "revisedAt"]) {
+  test(`calendar rejects an array timestamp for ${field}`, () => {
+    const event = { ...jamDay, [field]: [jamDay[field]] };
+    assert.throws(() => calendarUrls("Synthetic hall", event), {
+      name: "RangeError", message: "Calendar timestamps require an explicit offset.",
+    });
+  });
+  for (const invalid of ["2025-02-29T10:00:00Z", "2024-02-30T10:00:00Z",
+    "2024-04-31T10:00:00Z", "2024-03-01T24:00:00Z"]) {
+    test(`calendar rejects ${invalid} for ${field}`, () => {
+      const event = { ...jamDay, startsAt: "2020-01-01T00:00:00Z", endsAt: "2030-01-01T00:00:00Z",
+        [field]: invalid };
+      assert.throws(() => calendarUrls("Synthetic hall", event), RangeError);
+    });
+  }
+}
+
+for (const [field, timestamp] of [
+  ["startsAt", "0000-01-01T00:00:00+01:00"],
+  ["endsAt", "9999-12-31T23:59:59-01:00"],
+  ["revisedAt", "0000-01-01T00:00:00+01:00"],
+  ["revisedAt", "9999-12-31T23:59:59-01:00"],
+]) {
+  test(`calendar rejects UTC year overflow for ${field}: ${timestamp}`, () => {
+    const event = { ...jamDay, startsAt: "0000-01-01T00:00:00Z", endsAt: "9999-12-31T23:59:59Z",
+      [field]: timestamp };
+    assert.throws(() => calendarUrls("Synthetic hall", event), error =>
+      error instanceof RangeError && !error.message.includes("ordered interval"));
+  });
+}
+
+test("leap day offset conversion preserves the UTC interval across midnight", () => {
+  const event = { ...jamDay, revisedAt: "2024-02-29T00:15:00+05:30",
+    startsAt: "2024-02-29T00:30:00+05:30", endsAt: "2024-03-01T00:30:00+05:30" };
+  const urls = calendarUrls("Synthetic hall", event);
+  const entry = fields(calendarFile(urls.ics));
+  assert.equal(entry.DTSTAMP, "20240228T184500Z");
+  assert.equal(entry.DTSTART, "20240228T190000Z");
+  assert.equal(entry.DTEND, "20240229T190000Z");
+  assert.equal(new URL(urls.google).searchParams.get("dates"), `${entry.DTSTART}/${entry.DTEND}`);
+});
+
 test("calendar text is escaped and folded without breaking UTF-8", () => {
   const location = "Entrée, room A; hall \\ annex\r\n" + "あ".repeat(60);
   const ics = calendarFile(calendarUrls(location).ics);

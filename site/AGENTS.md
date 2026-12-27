@@ -5,6 +5,8 @@
 `index.html`, `styles.css`, and `app.js` are the public event page and RSVP
 client. `admin/` is a separate private-facing browser surface for the admin
 contract. There is no build step or bundler, and the files are served as-is.
+`tokens.css` is a verbatim copy of the shared composite style tokens; keep the
+Jam Day palette and layout overrides in `styles.css`.
 
 ## Flow and invariants
 

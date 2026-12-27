@@ -6,10 +6,11 @@ RSVP is deliberately approximate planning data: who is coming and roughly how ma
 
 ## Source and ownership
 
-The public form lives in [`../site/index.html`](../site/index.html), and its
-request behavior lives in [`../site/app.js`](../site/app.js). The production
-handler, persistence, private location, and host view belong to Fleet; this
-repository documents their boundary but does not implement those resources.
+The [public invitation](../site/index.html) shows a closed notice and loads
+no form or submission script. The [retained client](../site/app.js) implements
+the request for a future form. The [offline walkthrough](architecture-guide.md)
+exercises this contract with synthetic replies. The handler, persistence,
+private location and host view are outside this repository.
 
 ## `POST /api/rsvp`
 
@@ -55,8 +56,11 @@ downloadable iCalendar file use the same UTC instants. The public page's
 machine-readable times carry the Pacific offset for that date.
 
 Keep the event UID stable when revising that event. Advance the sequence
-and revision timestamp for a changed schedule. Use explicit offsets in the
-source, including across daylight-saving transitions. The download uses
+and revision timestamp for a changed schedule. Supply the start, end and
+revision as text with whole seconds and an explicit offset, including across
+daylight-saving transitions. Each must be a real calendar date with an hour
+from 00 through 23 and convert to a four-digit UTC year. Invalid timestamps
+stop link generation. The download uses
 escaped text, CRLF line endings, and UTF-8 line folding.
 [RFC 5545](https://www.rfc-editor.org/rfc/rfc5545.html)
 
